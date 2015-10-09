@@ -4,15 +4,134 @@
 tracker-enabled-dbcontext is a .net library based on entity framework. It is created for auditing the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed the record.
 
 ## What are the types of tracker-enabled-dbcontext?
-At present there are two flavors of tracker-enabled-dbcontext. 
+At present there are two kinds of tracker-enabled-dbcontext. 
 
 ### 1. TrackerEnabledDbcontext
 This is the main library. It can be used with any type of .net project. For example, 
-* console application
-* winforms application
-* web application
-* windows store application
-* class library
+* Console application
+* Winforms application
+* Web application ( MVC/ Webforms )
+* Windows store application
+* Class library
 
 ### 2. TrackerEnabledDbcontext.Identity
-This library was later added to support Asp.Net Identity.
+This library was later added to support Asp.Net Identity specifically.
+
+You should install any one of them in one project depending upon the type of project type. You will generally not need both of them installed in project, but you can do it if you want.
+
+## How do I use it in my project ?
+
+For trackerenableddbcontext,
+
+    public class Context : TrackerContext
+    {
+        public DbSet<Car> Cars { get; set; }
+    }
+
+For trackerenableddbcontext.identity,
+    
+    public class ApplicationDbContext : TrackerIdentityContext<ApplicationUser>
+    {
+        public ApplicationDbContext(string connectionString)
+            : base(connectionString)
+        {
+        }
+
+        public DbSet<Blog> Blogs { get; set; }
+    }
+
+PS: Apart from these, many other of constructors are available for both kinds.
+
+## How to configure tracker to track entities?
+In order to track entities, you will have to specify which entities you want to track. You can further specify which properties to track but it is optional. If you don't specify which properties to track, all properties of that entity will be tracked.
+
+You can specify your tracking requirements in 3 ways.
+
+1. Annotations
+2. Fluent API
+3. Combination of both
+
+With the recent introduction of Fluent API, it gives you more power to change/enable/disable tracking even on runtime.
+
+### Annotation based configuration
+
+The following is an example of Comment class
+
+    [TrackChanges]
+    public class Comment
+    {
+        public int Id { get; set; }
+
+        [SkipTracking]
+        public string Text { get; set; }
+
+        public virtual int ParentBlogId { get; set; }
+
+        public virtual Blog ParentBlog { get; set; }
+    }
+
+By putting the annotation [TrackChanges], you specify that this entity should be tracked. But if you don't want to track the Text property, just add the annotation [SkipTracking].
+
+This entity will have 3 columns in table. Id, Text and ParentBlogId. Although entity framework works even if you don't have the property 'ParentBlogId', this library will require you to have it if you wish to track foreign keys.
+
+### Fluent API configuration
+
+If you don't like to put attributes on your entities, you can use the fluent api to configure tracking as following example.
+
+            EntityTracker
+                .TrackAllProperties<NormalModel>()
+                .Except(x => x.Description)
+                .And(x => x.Id);
+
+**Note that if you use both, annotations and fluent api, fluent api configuration will be considered high priority**
+
+Let's consider the following example where you have already configured tracking of a model with either annotations or fluent api. However now on runtime you want to override it for a specific property.
+
+            EntityTracker
+                .OverrideTracking<TrackedModelWithMultipleProperties>()
+                .Disable(x => x.StartDate);
+
+This way, all configuration is maintained and only StartDate tracking is disabled. You can enable it again using Enable() method.
+
+## At what levels can tracking be configured ?
+
+You can configure tracking at 3 levels.
+
+1. Global
+2. Entity
+3. Property
+
+**Global Level example**
+
+Global level tracking is on by default but you can disable it at runtime as follows:
+
+    GlobalTrackingConfig.Enabled = false;
+
+**Entity Level example**
+
+Its very similar to Property level configuration -
+
+for overriding entity level configuration,
+
+            EntityTracker
+                .TrackAllProperties<TrackedModelWithMultipleProperties>()
+                .Except(x => x.Name)
+                .And(x => x.Description);
+
+            EntityTracker
+                .OverrideTracking<TrackedModelWithMultipleProperties>()
+                .Disable();
+
+            EntityTracker
+                .OverrideTracking<TrackedModelWithMultipleProperties>()
+                .Enable();
+
+In the above example,
+you specified tracking configuration for an entity and its properties. Then override the entity level tracking to be disabled **while maintaining the tracking configuration** and then enabled it again.
+
+**Note: While working with overrides, if you don't specify property, they work on entity on entity level**
+
+## How is it tracked ?
+
+    context.SaveChanges(loggedInUser.Name) //example
+
