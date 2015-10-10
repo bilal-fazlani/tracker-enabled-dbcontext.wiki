@@ -177,3 +177,5 @@ You can also query the tracking data using built-in API as follows-
 ***
 
 Be creative and figure out how you want to present this data on UI depending upon your project requirement. I have done my own DEMO implementation of UI which you can see in this [sample project.] (https://github.com/bilal-fazlani/tracker-enabled-dbcontext/tree/master/SampleLogMaker) it looks like this. It's pretty much useless implementation - just for demonstration.
+
+<img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/logscreen.png" width="500">
