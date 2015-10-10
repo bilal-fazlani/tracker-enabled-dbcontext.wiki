@@ -164,3 +164,11 @@ You have the freedom to query this tracking data manually as follows
 
 You can also query the tracking data using built-in API as follows-
 
+            using (Context ctx = new Context())
+            {
+                IQueryable<AuditLog> allCarLogs = ctx.GetLogs<Car>();
+
+                Car myCar = ctx.Cars.Single(x => x.Number == "JH-876G");
+
+                IQueryable<AuditLog> myCarLogs = ctx.GetLogs<Car>(myCar.Id);
+            }
