@@ -133,5 +133,16 @@ you specified tracking configuration for an entity and its properties. Then over
 
 ## How is it tracked ?
 
-    context.SaveChanges(loggedInUser.Name) //example
+    context.SaveChanges(loggedInUser.Name);
+OR
+
+    context.SaveChangesAsync(loggedInUser.Name);
+
+All you have to do is, specify the username or userId while saving changes. However, maintain consistency in this pattern. Don't provide username at some places and userId at other places.
+
+    context.SaveChanges();
+
+Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously.
+
+## Where is my tracked data and how do I see/get it ?
 
