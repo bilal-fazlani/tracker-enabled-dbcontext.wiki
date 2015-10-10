@@ -1,7 +1,7 @@
-# tracker-enabled-dbcontext
+# tracker-enabled-dbcontext (wiki in progress)
 
 ## What is tracker-enabled-dbcontext?
-tracker-enabled-dbcontext is a .net library based on entity framework. It is created for auditing the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed the record.
+tracker-enabled-dbcontext is a .net library based on entity framework. It is created for tracking the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed/added/deleted the record.
 
 ## What are the types of tracker-enabled-dbcontext?
 At present there are two kinds of tracker-enabled-dbcontext. 
@@ -21,14 +21,14 @@ You should install any one of them in one project depending upon the type of pro
 
 ## How do I use it in my project ?
 
-For trackerenableddbcontext,
+For TrackerEnabledDbcontext,
 
     public class Context : TrackerContext
     {
         public DbSet<Car> Cars { get; set; }
     }
 
-For trackerenableddbcontext.identity,
+For TrackerEnabledDbcontext.Identity,
     
     public class ApplicationDbContext : TrackerIdentityContext<ApplicationUser>
     {
@@ -145,4 +145,22 @@ All you have to do is, specify the username or userId while saving changes. Howe
 Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously.
 
 ## Where is my tracked data and how do I see/get it ?
+
+Tracked data is stored in 2 tables
+
+**1. AuditLog**
+
+Stores entity level tracking information, like when an entity was changed, who changed it, what was the change ( insert /update/ delete ), etc.
+
+**2. AuditLogDetails**
+
+Stores property level tracking information like, if an entity property was modified what was its old value and what is its new value.
+
+You have the freedom to query this tracking data manually as follows
+
+<img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/auditlog.png" width="700">
+
+<img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/auditlogdetails.png" width="500">
+
+You can also query the tracking data using built-in API as follows-
 
