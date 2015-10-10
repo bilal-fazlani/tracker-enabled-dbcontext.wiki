@@ -6,7 +6,7 @@ tracker-enabled-dbcontext is a .net library based on entity framework. It is cre
 ## What are the types of tracker-enabled-dbcontext?
 At present there are two kinds of tracker-enabled-dbcontext. 
 
-### 1. TrackerEnabledDbcontext
+### 1. [TrackerEnabledDbcontext](https://www.nuget.org/packages/TrackerEnabledDbContext)
 This is the main library. It can be used with any type of .net project. For example, 
 * Console application
 * Winforms application
@@ -14,7 +14,7 @@ This is the main library. It can be used with any type of .net project. For exam
 * Windows store application
 * Class library
 
-### 2. TrackerEnabledDbcontext.Identity
+### 2. [TrackerEnabledDbcontext.Identity](https://www.nuget.org/packages/TrackerEnabledDbContext.identity)
 This library was later added to support Asp.Net Identity specifically.
 
 You should install any one of them in one project depending upon the type of project type. You will generally not need both of them installed in project, but you can do it if you want.
@@ -83,7 +83,7 @@ If you don't like to put attributes on your entities, you can use the fluent api
                 .Except(x => x.Description)
                 .And(x => x.Id);
 
-**Note that if you use both, annotations and fluent api, fluent api configuration will be considered high priority**
+**Note that if you use both, annotations and fluent api, and they are conflicting for an entity or property, fluent api configuration will be considered high priority**
 
 Let's consider the following example where you have already configured tracking of a model with either annotations or fluent api. However now on runtime you want to override it for a specific property.
 
@@ -136,13 +136,13 @@ you specified tracking configuration for an entity and its properties. Then over
     context.SaveChanges(loggedInUser.Name);
 OR
 
-    context.SaveChangesAsync(loggedInUser.Name);
+    context.SaveChangesAsync(loggedInUser.Id);
 
 All you have to do is, specify the username or userId while saving changes. However, maintain consistency in this pattern. Don't provide username at some places and userId at other places.
 
     context.SaveChanges();
 
-Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously.
+Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously. This means that tracking data will be stored without a username / userid.
 
 ## Where is my tracked data and how do I see/get it ?
 
@@ -172,3 +172,8 @@ You can also query the tracking data using built-in API as follows-
 
                 IQueryable<AuditLog> myCarLogs = ctx.GetLogs<Car>(myCar.Id);
             }
+
+
+***
+
+Be creative and figure out how you want to present this data on UI depending upon your project requirement. I have done my own DEMO implementation of UI which you can see in this [sample project.] (https://github.com/bilal-fazlani/tracker-enabled-dbcontext/tree/master/SampleLogMaker) it looks like this. It's pretty much useless implementation - just for demonstration.
