@@ -1,5 +1,3 @@
-# tracker-enabled-dbcontext
-
 ## What is tracker-enabled-dbcontext?
 tracker-enabled-dbcontext is a .net library based on entity framework. It is created for tracking the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed/added/deleted the record.
 
@@ -19,7 +17,31 @@ This library was later added to support Asp.Net Identity specifically.
 
 You should install any one of them in one project depending upon the type of project type. You will generally not need both of them installed in project, but you can do it if you want.
 
+## How to install ?
+
+Install the desired nuget package using nuget package manager or package manager console.
+
+You can install using console, like this- 
+
+```
+Install-Package TrackerEnabledDbContext
+```
+
+OR
+
+```
+Install-Package TrackerEnabledDbContext.Identity
+```
+
+If you want to upcoming beta features, use the following command
+
+```
+Install-Package TrackerEnabledDbContext -Pre
+```
+
 ## How do I use it in my project ?
+
+**Important Note: This library only works with code first**
 
 For TrackerEnabledDbcontext,
 
@@ -179,3 +201,8 @@ You can also query the tracking data using built-in API as follows-
 Be creative and figure out how you want to present this data on UI depending upon your project requirement. I have done my own DEMO implementation of UI which you can see in this [sample project.] (https://github.com/bilal-fazlani/tracker-enabled-dbcontext/tree/master/SampleLogMaker) it looks like this. It's pretty much useless implementation - just for demonstration.
 
 <img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/logscreen.png" width="500">
+
+With the data in 2 audit tables, much more can be done. For example, 
+
+1. imagine creating a timeline UI that shows events in the life of an entity.
+2. or an API that takes an old datetime and reconstructs entity of that time using this tracking data and returns that entity.
