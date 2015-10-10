@@ -1,12 +1,12 @@
 # tracker-enabled-dbcontext
 
 ## What is tracker-enabled-dbcontext?
-tracker-enabled-dbcontext is a .net library based on entity framework. It is created for auditing the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed the record.
+tracker-enabled-dbcontext is a .net library based on entity framework. It is created for tracking the changes in database. This library will records new record additions, record changes & record deletions. When recording record modifications, it will audit previous and new values of the fields. It will also audit the time of change and user who changed/added/deleted the record.
 
 ## What are the types of tracker-enabled-dbcontext?
 At present there are two kinds of tracker-enabled-dbcontext. 
 
-### 1. TrackerEnabledDbcontext
+### 1. [TrackerEnabledDbcontext](https://www.nuget.org/packages/TrackerEnabledDbContext)
 This is the main library. It can be used with any type of .net project. For example, 
 * Console application
 * Winforms application
@@ -14,21 +14,21 @@ This is the main library. It can be used with any type of .net project. For exam
 * Windows store application
 * Class library
 
-### 2. TrackerEnabledDbcontext.Identity
+### 2. [TrackerEnabledDbcontext.Identity](https://www.nuget.org/packages/TrackerEnabledDbContext.identity)
 This library was later added to support Asp.Net Identity specifically.
 
 You should install any one of them in one project depending upon the type of project type. You will generally not need both of them installed in project, but you can do it if you want.
 
 ## How do I use it in my project ?
 
-For trackerenableddbcontext,
+For TrackerEnabledDbcontext,
 
     public class Context : TrackerContext
     {
         public DbSet<Car> Cars { get; set; }
     }
 
-For trackerenableddbcontext.identity,
+For TrackerEnabledDbcontext.Identity,
     
     public class ApplicationDbContext : TrackerIdentityContext<ApplicationUser>
     {
@@ -83,7 +83,7 @@ If you don't like to put attributes on your entities, you can use the fluent api
                 .Except(x => x.Description)
                 .And(x => x.Id);
 
-**Note that if you use both, annotations and fluent api, fluent api configuration will be considered high priority**
+**Note that if you use both, annotations and fluent api, and they are conflicting for an entity or property, fluent api configuration will be considered high priority**
 
 Let's consider the following example where you have already configured tracking of a model with either annotations or fluent api. However now on runtime you want to override it for a specific property.
 
@@ -136,13 +136,44 @@ you specified tracking configuration for an entity and its properties. Then over
     context.SaveChanges(loggedInUser.Name);
 OR
 
-    context.SaveChangesAsync(loggedInUser.Name);
+    context.SaveChangesAsync(loggedInUser.Id);
 
 All you have to do is, specify the username or userId while saving changes. However, maintain consistency in this pattern. Don't provide username at some places and userId at other places.
 
     context.SaveChanges();
 
-Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously.
+Even if you don't provide a username or userId, the entity will still be tracked. - Anonymously. This means that tracking data will be stored without a username / userid.
 
 ## Where is my tracked data and how do I see/get it ?
 
+Tracked data is stored in 2 tables
+
+**1. AuditLog**
+
+Stores entity level tracking information, like when an entity was changed, who changed it, what was the change ( insert /update/ delete ), etc.
+
+**2. AuditLogDetails**
+
+Stores property level tracking information like, if an entity property was modified what was its old value and what is its new value.
+
+You have the freedom to query this tracking data manually as follows
+
+<img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/auditlog.png" width="700">
+
+<img src="https://github.com/bilal-fazlani/tracker-enabled-dbcontext/wiki/auditlogdetails.png" width="500">
+
+You can also query the tracking data using built-in API as follows-
+
+            using (Context ctx = new Context())
+            {
+                IQueryable<AuditLog> allCarLogs = ctx.GetLogs<Car>();
+
+                Car myCar = ctx.Cars.Single(x => x.Number == "JH-876G");
+
+                IQueryable<AuditLog> myCarLogs = ctx.GetLogs<Car>(myCar.Id);
+            }
+
+
+***
+
+Be creative and figure out how you want to present this data on UI depending upon your project requirement. I have done my own DEMO implementation of UI which you can see in this [sample project.] (https://github.com/bilal-fazlani/tracker-enabled-dbcontext/tree/master/SampleLogMaker) it looks like this. It's pretty much useless implementation - just for demonstration.
