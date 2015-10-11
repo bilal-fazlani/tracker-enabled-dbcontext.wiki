@@ -33,7 +33,7 @@ OR
 Install-Package TrackerEnabledDbContext.Identity
 ```
 
-If you want to upcoming beta features, use the following command
+If you want to try upcoming beta features, use the following command
 
 ```
 Install-Package TrackerEnabledDbContext -Pre
