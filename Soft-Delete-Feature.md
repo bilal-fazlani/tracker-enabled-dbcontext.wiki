@@ -5,7 +5,8 @@ Suppose you have an interface/abstract class/base class which has "IsDeleted" pr
 Then you can use this method to set it up. Just run it once on your application startup. 
 
 ```c#
-GlobalTrackingConfig.SetSoftDeletableCriteria<ISoftDeletable>(entity => entity.IsDeleted);
+GlobalTrackingConfig.SetSoftDeletableCriteria<ISoftDeletable>
+(entity => entity.IsDeleted);
 ```
 
 ### Points to note
