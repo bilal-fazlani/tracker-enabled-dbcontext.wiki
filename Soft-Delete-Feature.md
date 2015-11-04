@@ -1,4 +1,3 @@
-# Soft-Delete Feature
 Version 3.4 introduces support for soft deletion on entities. 
 
 Suppose you have an interface/abstract class/base class which has "IsDeleted" property or **_ANY bool_** property which indicated that this entity is virtually deleted.
