@@ -194,6 +194,10 @@ You can also query the tracking data using built-in API as follows-
 
                 IQueryable<AuditLog> myCarLogs = ctx.GetLogs<Car>(myCar.Id);
             }
+
+## Changes are not being audited. Why?
+You mostly likely are using a disconnected dbcontext. Try setting `GlobalTrackingConfig.DisconnectedContext = true` in your application startup.
+
 ***
 
 Be creative and figure out how you want to present this data on UI depending upon your project requirement. I have done my own DEMO implementation of UI which you can see in this [sample project.] (https://github.com/bilal-fazlani/tracker-enabled-dbcontext/tree/master/SampleLogMaker) it looks like this. It's pretty much useless implementation - just for demonstration.
