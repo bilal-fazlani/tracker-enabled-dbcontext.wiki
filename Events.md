@@ -22,3 +22,22 @@ Example Code:
 ```
 
 Note that this event will be raised only for models which are set for tracking (by either fluent or attribute configuration). And will only contain model properties which are enabled for tracking (Obviously).
+
+
+## AuditLogGeneratedEventArgs
+
+**`AuditLog Log`**
+
+This is the log that is generated. You can read log details from this object but if you make make changes to it, those changes will be persisted to application database and Serilog sinks.
+
+**`object Entity`**
+
+This is the entity for which the event has been raised. If you make changes to this entity, changes will be saved to database and **these changes will not be logged.**
+
+**`bool SkipSavingLogToApplicationDatabase`**
+
+False by default. When set to true, it won't save current log to Application Database. 
+
+**`bool SkipSavingLogToSerilog`**
+
+False by default. When set to true, it won't save current log to Serilog Sinks. 
