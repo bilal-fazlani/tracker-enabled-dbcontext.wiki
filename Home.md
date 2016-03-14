@@ -15,7 +15,7 @@ This is the main library. It can be used with any type of .net project. For exam
 ### 2. [TrackerEnabledDbcontext.Identity](https://www.nuget.org/packages/TrackerEnabledDbContext.identity)
 This library was later added to support Asp.Net Identity specifically.
 
-You should install any one of them in one project depending upon the type of project type. You will generally not need both of them installed in project, but you can do it if you want.
+You should install any one of them in one project depending upon the type of project. You will generally not need both of them installed in project, but you can do it if you want.
 
 ## How to install ?
 
