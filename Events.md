@@ -7,18 +7,15 @@ Using the event arg you can also instruct it to skip saving of generated log to 
 Example Code:
 
 ```c#
-            using (var db = new TestTrackerContext())
-            {
-                db.OnAuditLogGenerated += (sender, args) =>
+            db.OnAuditLogGenerated += (sender, args) =>
                 {
                     var auditLog = args.Log;
 
                     DumpLogToAnotherDatabase(auditLog);
 
-			    //skips saving to local database
+                    //skips saving to local database
                     args.SkipSaving = true;
                 };
-            }
 ```
 
 Note that this event will be raised only for models which are set for tracking (by either fluent or attribute configuration). And will only contain model properties which are enabled for tracking (Obviously).
@@ -34,10 +31,6 @@ This is the log that is generated. You can read log details from this object but
 
 This is the entity for which the event has been raised. If you make changes to this entity, changes will be saved to database and **these changes will not be logged.**
 
-**`bool SkipSavingLogToApplicationDatabase`**
+**`bool SkipSaving`**
 
-False by default. When set to true, it won't save current log to Application Database. 
-
-**`bool SkipSavingLogToSerilog`**
-
-False by default. When set to true, it won't save current log to Serilog Sinks. 
+False by default. When set to true, it won't save current log to database. 
