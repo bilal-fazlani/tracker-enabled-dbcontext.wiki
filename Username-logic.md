@@ -2,7 +2,7 @@ With version 3.5.20-beta onwards, you can configure username logic just once and
 
 ### Configuring default username logic
 
-```
+```c#
     public class SampleController : Controller
     {
         private ApplicationDbContext _dbContext;
@@ -28,7 +28,7 @@ The above code will always insert currently logged in user's username and so we 
 
 You can also specify what to insert when there is no username given. The code is very similar to above code except for you pass in a hardcoded string instead of a delegate. 
 
-```
+```c#
     public class SampleController : Controller
     {
         private ApplicationDbContext _dbContext;
@@ -47,4 +47,10 @@ You can also specify what to insert when there is no username given. The code is
             return View();
         }
     }
+```
+
+### Overriding username
+
+```c#
+_dbContext.SaveChanges("bilal");
 ```
